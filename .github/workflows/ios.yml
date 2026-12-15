@@ -95,6 +95,14 @@ jobs:
             CODE_SIGN_ENTITLEMENTS="" \
             build
 
+      - name: 补齐高清图标
+        run: |
+          APP="ios/App/build/Build/Products/Release-iphoneos/App.app"
+          sips -z 180 180 resources/icon.png --out "$APP/AppIcon60x60@3x.png" >/dev/null
+          sips -z 167 167 resources/icon.png --out "$APP/AppIcon83.5x83.5@2x~ipad.png" >/dev/null
+          sips -z 1024 1024 resources/icon.png --out "$APP/AppIcon1024.png" >/dev/null
+          ls -l "$APP" | grep AppIcon
+
       - name: 打包 IPA
         run: |
           cd ios/App

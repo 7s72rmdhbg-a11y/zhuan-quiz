@@ -1,7 +1,7 @@
 {
   "name": "注安刷题器",
   "short_name": "注安刷题",
-  "description": "中级注册安全工程师离线题库（2125题）",
+  "description": "中级注册安全工程师离线题库（2162题·全解析）",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

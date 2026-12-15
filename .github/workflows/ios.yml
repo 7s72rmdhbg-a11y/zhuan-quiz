@@ -29,6 +29,24 @@ jobs:
       - name: 生成 iOS 工程
         run: npx cap add ios
 
+      - name: 写入应用图标
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          p = 'ios/App/App/Assets.xcassets/AppIcon.appiconset'
+          cj = json.load(open(os.path.join(p, 'Contents.json')))
+          n = 0
+          for im in cj.get('images', []):
+              size, scale, fn = im.get('size'), im.get('scale', '1x'), im.get('filename')
+              if not (size and fn):
+                  continue
+              px = int(round(float(size.split('x')[0]) * int(scale[0])))
+              subprocess.run(['sips', '-z', str(px), str(px), 'resources/icon.png', '--out', os.path.join(p, fn)],
+                             check=True, stdout=subprocess.DEVNULL)
+              n += 1
+          print('icons written:', n)
+          PY
+
       - name: 同步 web 资源
         run: npx cap sync ios
 

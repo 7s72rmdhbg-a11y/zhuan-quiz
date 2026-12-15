@@ -1,5 +1,5 @@
 {
-  "appId": "com.wisco.zhuanquiz",
+  "appId": "com.zhuanquiz.app",
   "appName": "ZhuanQuiz",
   "webDir": "www",
   "bundledWebRuntime": false,
